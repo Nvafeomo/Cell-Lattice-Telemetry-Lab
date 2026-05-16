@@ -15,7 +15,7 @@ A browser-based telemetry console for a simulated 14s battery pack. I built it a
 
 ## Run locally
 
-You will need [Node.js](https://nodejs.org) (LTS) and npm.
+You will need Node.js (LTS) and npm.
 
 ```bash
 npm install
