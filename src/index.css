@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Sora', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ink: #07080c;
+  --color-panel: #0f1118;
+  --color-panel-2: #141824;
+  --color-stroke: rgba(124, 196, 255, 0.14);
+  --color-ghost: rgba(214, 232, 255, 0.54);
+
+  --color-signal-a: #62f0c8;
+  --color-signal-b: #7cc4ff;
+  --color-signal-c: #ffb86a;
+  --color-alert: #ff5c6c;
+  --color-amber-line: #e8c76a;
+}
+
+@layer base {
+  html {
+    @apply antialiased text-[15px] max-md:text-sm;
+  }
+  body {
+    @apply m-0 min-h-dvh font-display text-ghost bg-ink;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -20%, rgba(124, 196, 255, 0.14), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 100% 100%, rgba(98, 240, 200, 0.08), transparent 50%),
+      linear-gradient(180deg, #07080c 0%, #0a0c12 100%);
+  }
+  ::selection {
+    background: rgba(124, 196, 255, 0.28);
+    color: #f4f8ff;
+  }
+}
+
+@utility glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 26, 38, 0.92) 0%,
+    rgba(12, 14, 22, 0.88) 100%
+  );
+  border: 1px solid var(--color-stroke);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+    0 24px 48px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+@utility clip-chamfer {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+@utility grid-mesh {
+  background-image:
+    linear-gradient(rgba(124, 196, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 196, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility text-glow-a {
+  text-shadow: 0 0 24px rgba(98, 240, 200, 0.35);
+}
+
+@utility text-glow-b {
+  text-shadow: 0 0 24px rgba(124, 196, 255, 0.35);
+}
